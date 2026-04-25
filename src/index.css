@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+body {
+  background-color: #000000; /* Absolute Pitch Black */
+  color: #f5f5f7; /* Apple Off-White */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+@layer utilities {
+  /* The New Tesla/Apple Standard Card - No Glass, Just Precision */
+  .premium-card {
+    @apply bg-[#0a0a0a] border border-[#222222] shadow-2xl overflow-hidden;
+  }
+}
+
+/* Custom scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000000; 
+}
+::-webkit-scrollbar-thumb {
+  background: #333333; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555555; 
+}
+
+/* FORCE BROWSER TO KEEP DARK THEME IN PDF */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+  
+  body, html {
+    background-color: #000000 !important;
+    color: #f5f5f7 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Any component with this class will vanish in the PDF */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Ensure our premium cards keep their exact borders in the PDF */
+  .premium-card {
+    background-color: #0a0a0a !important;
+    border: 1px solid #222222 !important;
+    break-inside: avoid; /* Prevents cards from splitting across pages */
+  }
+  
+  /* Recharts SVGs print perfectly as infinite-resolution vectors */
+  svg {
+    max-width: 100%;
+  }
+}
+
+/* THE "FIT-TO-PAGE" REAL TEXT PDF ENGINE */
+@media print {
+  /* 1. Set to Portrait to stack elements naturally */
+  @page {
+    size: A4 portrait;
+    margin: 5mm; /* Tiny margins to maximize space */
+  }
+
+  body, html {
+    background-color: #000000 !important;
+    color: #f5f5f7 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* 2. THE MAGIC BULLET: Shrink the entire app to 55% scale during print */
+  #root {
+    zoom: 0.55; 
+  }
+
+  /* 3. Hide all UI controls so they don't take up space */
+  .no-print {
+    display: none !important;
+  }
+
+  /* 4. Force cards to NEVER split in half across two pages */
+  .premium-card {
+    background-color: #0a0a0a !important;
+    border: 1px solid #222222 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 15px !important; /* Tighter spacing for print */
+  }
+
+  /* 5. Recharts adjustments for print */
+  .recharts-wrapper, .recharts-surface {
+    break-inside: avoid !important;
+  }
+}
