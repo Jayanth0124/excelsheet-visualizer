@@ -63,10 +63,10 @@ export default function ChartEngine({ data, schema }) {
   }));
 
   return (
-    <div className="flex flex-col gap-8 w-full h-full pb-4">
+    <div className="flex flex-col gap-6 sm:gap-8 w-full h-full pb-4">
       
       {/* Top Row: Main Trend Area Chart */}
-      <div className="bg-[#0a0a0a] border border-[#222] rounded-xl p-6 flex flex-col shadow-2xl relative overflow-hidden group min-h-[380px]">
+      <div className="bg-[#0a0a0a] border border-[#222] rounded-xl p-4 sm:p-6 flex flex-col shadow-2xl relative overflow-hidden group min-h-[380px]">
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#06b6d4] to-transparent opacity-50" />
         <div className="flex justify-between items-center mb-6">
           <div>
@@ -95,15 +95,12 @@ export default function ChartEngine({ data, schema }) {
         </div>
       </div>
 
-      {/* NEW LAYOUT: 2-Column Grid instead of 3. 
-        First two charts take 1 column each (side-by-side).
-        Third chart takes 2 columns (full width next line). 
-      */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      {/* Grid: 2-Column Desktop, 1-Column Mobile */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
         
         {/* ROW 1, COL 1: Distribution Bar */}
-        <div className="bg-[#0a0a0a] border border-[#222] rounded-xl p-6 flex flex-col shadow-xl min-h-[380px] overflow-hidden lg:col-span-1">
-          <h3 className="text-[#888] text-[10px] font-mono uppercase tracking-widest mb-6 border-b border-[#222] pb-4 truncate">Distribution by {primaryCategory}</h3>
+        <div className="bg-[#0a0a0a] border border-[#222] rounded-xl p-4 sm:p-6 flex flex-col shadow-xl min-h-[380px] overflow-hidden lg:col-span-1">
+          <h3 className="text-[#888] text-[10px] font-mono uppercase tracking-widest mb-4 sm:mb-6 border-b border-[#222] pb-4 truncate">Distribution by {primaryCategory}</h3>
           <div className="flex-1 w-full relative min-h-[250px]">
             <div className="absolute inset-0">
               <ResponsiveContainer width="100%" height="100%">
@@ -121,8 +118,8 @@ export default function ChartEngine({ data, schema }) {
 
         {/* ROW 1, COL 2: Correlation Overlay */}
         {secondaryMetric ? (
-          <div className="bg-[#0a0a0a] border border-[#222] rounded-xl p-6 flex flex-col shadow-xl min-h-[380px] overflow-hidden lg:col-span-1">
-            <h3 className="text-[#888] text-[10px] font-mono uppercase tracking-widest mb-6 border-b border-[#222] pb-4 truncate">Correlation Overlay</h3>
+          <div className="bg-[#0a0a0a] border border-[#222] rounded-xl p-4 sm:p-6 flex flex-col shadow-xl min-h-[380px] overflow-hidden lg:col-span-1">
+            <h3 className="text-[#888] text-[10px] font-mono uppercase tracking-widest mb-4 sm:mb-6 border-b border-[#222] pb-4 truncate">Correlation Overlay</h3>
             <div className="flex-1 w-full relative min-h-[250px]">
               <div className="absolute inset-0">
                 <ResponsiveContainer width="100%" height="100%">
@@ -139,23 +136,23 @@ export default function ChartEngine({ data, schema }) {
             </div>
           </div>
         ) : (
-          <div className="bg-[#0a0a0a] border border-[#222] rounded-xl p-6 flex flex-col shadow-xl min-h-[380px] items-center justify-center text-[#555] text-xs font-mono lg:col-span-1">
+          <div className="bg-[#0a0a0a] border border-[#222] rounded-xl p-4 sm:p-6 flex flex-col shadow-xl min-h-[380px] items-center justify-center text-[#555] text-xs font-mono lg:col-span-1">
              <TrendingUp size={32} className="mb-4 text-[#333]"/>
              Structural variance model pending numeric dimension upload.
           </div>
         )}
 
         {/* ROW 2 (FULL WIDTH): Composition Donut */}
-        <div className="bg-[#0a0a0a] border border-[#222] rounded-xl p-6 flex flex-col shadow-xl min-h-[380px] lg:col-span-2 overflow-hidden relative group">
+        <div className="bg-[#0a0a0a] border border-[#222] rounded-xl p-4 sm:p-6 flex flex-col shadow-xl min-h-[380px] lg:col-span-2 overflow-hidden relative group">
            <div className="absolute inset-0 bg-[#070707] transition-opacity duration-500 opacity-0 group-hover:opacity-100" />
-          <h3 className="text-[#888] text-[10px] font-mono uppercase tracking-widest mb-6 border-b border-[#222] pb-4 truncate relative z-10">Market Share Composition</h3>
-          <div className="flex-1 w-full flex flex-col md:flex-row items-center relative z-10 min-h-0 gap-8">
+          <h3 className="text-[#888] text-[10px] font-mono uppercase tracking-widest mb-4 sm:mb-6 border-b border-[#222] pb-4 truncate relative z-10">Market Share Composition</h3>
+          <div className="flex-1 w-full flex flex-col md:flex-row items-center relative z-10 min-h-0 gap-6 sm:gap-8">
             
-            {/* The Donut Chart Area (Gets more space now) */}
-            <div className="w-full md:w-1/2 h-[250px] md:h-full relative">
+            {/* FIXED FOR MOBILE: Using percentages for radius so it fluidly adapts to screen width */}
+            <div className="w-full md:w-1/2 h-[220px] sm:h-[250px] md:h-full relative">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart margin={{ top: 0, right: 0, left: 0, bottom: 0 }}>
-                  <Pie data={pieData} cx="50%" cy="50%" innerRadius={70} outerRadius={100} paddingAngle={3} dataKey="value" stroke="none">
+                  <Pie data={pieData} cx="50%" cy="50%" innerRadius="50%" outerRadius="80%" paddingAngle={3} dataKey="value" stroke="none">
                     {pieData.map((entry, index) => (
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
@@ -165,10 +162,10 @@ export default function ChartEngine({ data, schema }) {
               </ResponsiveContainer>
             </div>
             
-            {/* The Unified List Legend Area (Now cleanly split over 2 columns internally) */}
-            <div className="w-full md:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 pr-4 h-full content-center">
+            {/* The Unified List Legend Area */}
+            <div className="w-full md:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 sm:gap-x-6 sm:gap-y-4 md:pr-4 pb-2 md:pb-0 h-full content-center">
               {pieData.map((entry, index) => (
-                <div key={index} className="flex justify-between items-center gap-3 bg-[#111] p-3 rounded-lg border border-[#222]">
+                <div key={index} className="flex justify-between items-center gap-3 bg-[#111] p-2.5 sm:p-3 rounded-lg border border-[#222]">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: COLORS[index % COLORS.length] }} />
                       <span className="text-[#ccc] text-xs font-medium truncate" title={entry.name}>{entry.name}</span>

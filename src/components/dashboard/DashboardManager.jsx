@@ -21,15 +21,15 @@ export default function DashboardManager({ systemData }) {
   return (
     <div className="w-full min-h-screen xl:h-screen bg-[#000000] flex flex-col overflow-x-hidden text-white font-sans selection:bg-[#06b6d4]/30">
       
-      {/* 1. Global Header (FIXED: Removed 'fixed' and absolute positioning. Now naturally stacks via Flexbox) */}
-      <header className="shrink-0 relative z-50 bg-[#050505] border-b border-[#222] backdrop-blur-lg no-print h-20 px-8 flex justify-between items-center shadow-[0_10px_40px_rgba(0,0,0,0.8)]">
-        <div className="flex items-center gap-6">
-          <div className="w-12 h-12 shrink-0 flex items-center justify-center overflow-hidden rounded-md border border-[#333] bg-[#111]">
+      {/* 1. Global Header (FIXED FOR MOBILE SCALING) */}
+      <header className="shrink-0 relative z-50 bg-[#050505] border-b border-[#222] backdrop-blur-lg no-print h-16 sm:h-20 px-4 sm:px-8 flex justify-between items-center shadow-[0_10px_40px_rgba(0,0,0,0.8)]">
+        <div className="flex items-center gap-3 sm:gap-6">
+          <div className="w-8 h-8 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center overflow-hidden rounded-md border border-[#333] bg-[#111]">
             <img src="/logo.png" alt="METRICFORGE Logo" className="w-full h-full object-cover" />
           </div>
           <div className="min-w-0">
-            <h1 className="text-3xl font-bold text-white tracking-tighter leading-none">METRICFORGE</h1>
-            <p className="text-[#666] font-mono text-[9px] uppercase tracking-[0.2em] mt-2 hidden sm:block truncate">Enterprise Analytics v5.0 Intelligence</p>
+            <h1 className="text-xl sm:text-3xl font-bold text-white tracking-tighter leading-none">METRICFORGE</h1>
+            <p className="text-[#666] font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] mt-1 sm:mt-2 hidden sm:block truncate">Enterprise Analytics v5.0 Intelligence</p>
           </div>
         </div>
         
@@ -46,26 +46,27 @@ export default function DashboardManager({ systemData }) {
              </div>
           </div>
 
-        <div className="flex gap-4 items-center shrink-0">
+        <div className="flex gap-3 sm:gap-4 items-center shrink-0">
           <button 
             onClick={handleExportPDF}
-            className="flex items-center gap-2.5 px-6 py-2.5 bg-white text-black hover:bg-[#ccc] transition-colors rounded-md font-mono text-[10px] font-bold uppercase tracking-widest whitespace-nowrap h-12"
+            className="flex items-center gap-2 px-3 sm:px-6 py-2 sm:py-2.5 bg-white text-black hover:bg-[#ccc] transition-colors rounded-md font-mono text-[10px] font-bold uppercase tracking-widest whitespace-nowrap h-10 sm:h-12"
           >
-            <Download size={14} /> Export Report
+            {/* FIXED: Hiding the text on small mobile screens to prevent horizontal overflow */}
+            <Download size={14} /> <span className="hidden sm:inline">Export Report</span>
           </button>
-           <div className="hidden md:flex items-center gap-2 ml-4">
+           <div className="hidden md:flex items-center gap-2 ml-2 sm:ml-4">
                <div className="h-2.5 w-2.5 rounded-full bg-[#06b6d4] animate-pulse" />
                <span className="text-[#888] text-[11px] font-mono uppercase tracking-widest">System Online</span>
             </div>
         </div>
       </header>
 
-      {/* 2. Main 3-Pane Body (FIXED: Removed 'pt-20'. It now perfectly meets the bottom border of the header) */}
+      {/* 2. Main 3-Pane Body */}
       <div className="flex-1 flex flex-col xl:flex-row xl:overflow-hidden relative">
         
         {/* PANE A: Left Sidebar */}
         <aside className="w-full xl:w-80 shrink-0 bg-[#050505] border-b xl:border-b-0 xl:border-r border-[#222] flex flex-col z-20 xl:overflow-y-auto custom-scrollbar no-print xl:shadow-[10px_0_30px_rgba(0,0,0,0.5)]">
-          <div className="p-6">
+          <div className="p-4 sm:p-6">
             
             <h3 className="text-[#888] text-[10px] font-mono uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-[#222] pb-2">
               <Filter size={12} /> Local Controls
